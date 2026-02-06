@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+
+            function OnlyNumbers(str) {
+                return /^[0-9]+$/.test(str);
+            }
+
+            function greeting() {
+                alert("please use me...");
+            }
+
+            setTimeout(greeting, 30000);
+
+            $("#tryBtn").on("click", function () {
+                let number1 = $("#Num_1").val();
+                let number2 = $("#Num_2").val();
+                let operator = $("#Oprator").val();
+
+                if (operator === "Choose") {
+                    alert("Please select an operator");
+                }
+                else if (OnlyNumbers(number1) && OnlyNumbers(number2)) {
+                    if (parseInt(number1) < 0 || parseInt(number2) < 0) {
+                        alert("Error :(");
+                    }
+                    else if ((operator === "%" || operator === "/") && number2 == 0) {
+                        alert("It's over 9000!");
+                    }
+                    else {
+                        alert(eval(number1 + operator + number2));
+                    }
+                }
+                else {
+                    alert("Error :(");
+                }
+            });
+
+        });
+    </script>
+</head>
+<body>
+    <div>
+        <input id="Num_1"/>
+        <form>
+            <select id="Oprator">
+                <option value="Choose">Choose</option>
+                <option value="+">+</option>
+                <option value="-">-</option>
+                <option value="*">*</option>
+                <option value="/">/</option>
+                <option value="%">%</option>
+            </select>
+        </form>
+        <input id="Num_2"/>
+        <input type="button" value="Try me!" id="tryBtn"/>
+    </div>
+</body>
+</html>
